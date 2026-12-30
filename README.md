@@ -38,8 +38,8 @@ From the experiments in my notes. The GPT runs are 3,000 training steps on tiny 
 
 From the smaller networks:
 
-- **A learning rate of 0.1 killed the neuron.** One big step pushed it negative, ReLU then outputs 0 and
-  passes back no gradient, so the loss stayed at 1 for good.
+- **A learning rate of 0.1 killed the neuron.** By epoch 5 the prediction was stuck at 0 and the loss
+  at 1: ReLU turned the negative input into 0, so no gradient came back and it couldn't recover.
 - **Without ReLU, the XOR network can't learn XOR.** It predicted 0.5 for every input (loss 0.25):
   two linear layers collapse into one, so its 33 parameters act like just 3.
 - **Without `zero_grad()`, gradients pile up.** PyTorch adds new gradients to the old ones, so
